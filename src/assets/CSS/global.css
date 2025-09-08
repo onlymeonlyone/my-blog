@@ -1,0 +1,169 @@
+/* 全局字体和排版优化 */
+:root {
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Roboto Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+  
+body {
+font-family: var(--font-sans);
+font-feature-settings: 'cv11', 'ss01';
+font-variation-settings: 'opsz' 32;
+text-rendering: optimizeLegibility;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+/* 平滑滚动 */
+html {
+scroll-behavior: smooth;
+}
+
+/* 选择文本样式 */
+::selection {
+background-color: rgba(59, 130, 246, 0.2);
+color: var(--text-primary);
+}
+
+/* 焦点状态优化 */
+:focus-visible {
+outline: 2px solid var(--primary-color);
+outline-offset: 2px;
+}
+
+/* 链接过渡效果 */
+a {
+transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* 按钮通用样式 */
+button {
+transition: all 0.2s ease;
+}
+
+/* 图片优化 */
+img {
+transition: opacity 0.3s ease;
+}
+
+img[data-loaded="false"] {
+opacity: 0;
+}
+
+img[data-loaded="true"] {
+opacity: 1;
+}
+
+/* 代码块样式 */
+code {
+font-family: var(--font-mono);
+font-size: 0.9em;
+padding: 0.15rem 0.4rem;
+border-radius: var(--radius-sm);
+background-color: var(--bg-secondary);
+color: var(--text-primary);
+}
+
+pre code {
+padding: 0;
+background: transparent;
+}
+
+pre {
+padding: 1rem;
+border-radius: var(--radius-md);
+overflow-x: auto;
+margin: 1.5rem 0;
+background-color: var(--bg-secondary);
+border: 1px solid var(--border-color);
+}
+
+/* 表格样式 */
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 1.5rem 0;
+}
+
+th, td {
+padding: 0.75rem 1rem;
+text-align: left;
+border-bottom: 1px solid var(--border-color);
+}
+
+th {
+background-color: var(--bg-secondary);
+font-weight: 600;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+background: #cbd5e1;
+border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track {
+background: #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+background: #64748b;
+}
+
+/* 工具类 */
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+}
+
+.text-balance {
+text-wrap: balance;
+}
+
+/* 动画关键帧 */
+@keyframes fadeIn {
+from {
+    opacity: 0;
+    transform: translateY(10px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+
+.fade-in {
+animation: fadeIn 0.5s ease forwards;
+}
+
+/* 暗色模式变量 */
+.dark {
+--text-primary: #e2e8f0;
+--text-secondary: #cbd5e1;
+--bg-primary: #0f172a;
+--bg-secondary: #1e293b;
+--border-color: #334155;
+}
